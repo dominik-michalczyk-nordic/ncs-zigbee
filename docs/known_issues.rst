@@ -45,6 +45,22 @@ KRKNWK-22663: NCP connectivity firmware is not supported
 
   Restoring NCP connectivity firmware and the host package is planned for a future add-on release (without a confirmed timeline).
 
+.. rst-class:: v2-0-0
+
+KRKNWK-22862: Touchlink target can trigger a radio assertion when no ZLL primary channel is in the APS channel mask
+  In ZBOSS 5, starting a Touchlink target window without any Zigbee Light Link (ZLL) primary channel (11, 15, 20, or 25) in the APS channel mask can select an invalid radio channel.
+  For example, this happens in single-channel mode when another channel is configured.
+  The invalid channel triggers an IEEE 802.15.4 radio assertion and resets the device.
+
+  **Workaround:** Include the ZLL primary channels in the APS channel mask with :c:func:`zb_set_channel_mask` before starting the Touchlink target window, and restore the configured mask when the window finishes.
+  Applications that use :c:func:`zigbee_touchlink_target_signal_handler` in the Zigbee application utilities apply this workaround automatically.
+
+.. rst-class:: v2-0-0
+
+KRKNWK-22862: Touchlink commissioning and factory-new steering failures on ZBOSS 5
+  On ZBOSS 5, failed ``ZB_BDB_SIGNAL_DEVICE_FIRST_START`` handling prevents factory-new routers and end devices from retrying steering or opening a Touchlink target window, and restarts rejoin even on ``RET_INTERRUPTED``.
+  In addition, single-channel mode keeps the default BDB secondary channel mask, and pressing the Touchlink button in the :ref:`zigbee_light_switch_sample` while Touchlink is running can loop or restart rejoin.
+
 .. rst-class:: v1-4-0 v1-3-0 v1-2-1 v1-2-0 v1-1-0 v1-0-0
 
 KRKNWK-22734: Increased power consumption when using precompiled ZBOSS libraries
